@@ -10,9 +10,10 @@ html{
 
 body{
     background-image: url(bg.jpg);
-    background-size: 100% auto;
-    background-position: top center;
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 nav{

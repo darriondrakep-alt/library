@@ -10,11 +10,15 @@ function addBookToLibrary(title, author, year){
     this.year = year;
 }
 
-const addBtn = document.getElementById(addBtn);
-const modal = document.getElementById(modal);
-
+const addBtn = document.getElementById('addBtn');
+const modal = document.getElementById('modal');
+const cancelBtn = document.getElementById('cancelBtn');
 
 
 addBtn.addEventListener('click', () =>{
     modal.showModal();
+})
+
+cancelBtn.addEventListener('click', () =>{
+    modal.close();
 })
