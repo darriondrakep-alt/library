@@ -6,23 +6,100 @@
 
 html{
     font-family: 'Courier New', Courier, monospace;
-    background-color: #7f7f7f;
+    background-color: #090A14;
 }
 
 nav{
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    align-items: center;
     background-color: #fff;
     height: 10vh;
     box-shadow: 0px 2px 5px  rgb(64, 64, 64);
+    padding: 15px 30px;
+}
+
+nav > a{
+    font-weight: 800;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: black;
+}
+
+nav div{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav > div > #addBtn{
+    padding: 5px;
+    height: 30px;
+    width: 80px;
+    background-color: #00F0FF;
+    color: white;
+    box-shadow: inset 1px 1px 2px white, 1px 1px 3px gray;
+    font-size: 1.03rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+nav > div > #addBtn:hover{
+    transform: scale(1.03);
+}
+
+nav > div > #addBtn:active{
+    transform: scale(0.98);
+}
+
+nav > div > #profile-icon{
+    background-color: white;
+}
+
+nav > div > #profile-icon > img{
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+nav > div > #menu-icon{
+    background-color: white;
+    cursor: pointer;
+}
+
+nav > div > #menu-icon:hover{
+    transform: scale(1.05);
 }
 
 .mainContent{
-    padding: 20px;
+    padding: 30px;
+}
+
+.mainContent > * {
+    color: #E0E6ED;
+}
+
+.mainContent > .title{
+    display: flex;
+    gap: 30px;
 }
 
 .filterContainer{
     display: flex;
     align-items: center;
+    gap: 20px;
+}
+
+.filterContainer > #labelSort{
+    display: flex;
+    align-items: center;
     gap: 5px;
+}
+
+.filterContainer > #labelCheckbox{
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .cardsContainer{
@@ -33,12 +110,56 @@ nav{
 }
 
 .cards{
-    background-color: white;
+    display: grid;
+    border: 5px solid #FCEE09;
+    background-color: #161B33;
     height: 400px;
     width: 300px;
     border-radius: 10px;
     padding: 15px;
+    grid-template: repeat(4, 1fr) / 1fr 1fr;
+    gap: 10px;
+    align-items: center;
 }
+
+.cards > button {
+    background-color: #FF007F;
+    padding: 10px;
+    height: 40px;
+    width: 80px;
+    color: white;
+}
+
+.cards > button:hover{
+    transform: scale(1.05);
+}
+
+.cards > button:active{
+    transform: scale(0.95);
+}
+
+
+.cards > .cardTitle{
+    grid-area: 1/1/2/3;
+}
+
+.cards > .cardAuthor{
+    grid-area: 2/1/3/3;
+}
+
+.cards > .cardYear{
+    grid-area: 3/1/4/3;
+}
+
+.cards > .readBtn{
+    grid-area: 4/1/5/2;
+}
+
+.cards > .removeBtn{
+    grid-area: 4/2/5/3;
+}
+
+
 
 #modal{
     background-color: black;
@@ -48,3 +169,4 @@ button{
     border-radius: 5px;
     border: none;
 }
+

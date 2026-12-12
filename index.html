@@ -11,28 +11,45 @@
 <body>
     <header>
         <nav>
-            <button><img src="" alt="menu-bar"></button>
-            <button id="addBtn">Add</button>
-            <img src="" alt="profile-icon">
+            <a href="index.html">My Library</a>
+            <div>
+                <button id="addBtn">Add</button>
+                <button id="profile-icon">
+                    <img src="wolf.jpg" alt="profile-icon" width="40px">
+                </button>
+                <button id="menu-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="40px">
+                        <title>menu</title>
+                        <path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
+                    </svg>
+                </button>     
+            </div>  
         </nav>
     </header>
-     
+
     <div class="mainContent">
-        <h1>Library</h1>
-        <div class="filterContainer">
-            <label for="sort">Sort:</label>
-                <select name="sort" id="sort">
-                <option value="">Title</option>
-                <option value="">Author</option>
-                <option value="">Year</option>
-            </select>
-            <label for="readCheckbox">Read</label>
-            <input type="checkbox" name="read" id="readCheckbox">
+        <div class="title">
+            <h2>Books</h2>
+            <div class="filterContainer">
+                <label for="sort" id="labelSort">Sort: 
+                    <select name="sort" id="sort">
+                    <option value="">Title</option>
+                    <option value="">Author</option>
+                    <option value="">Year</option>
+                    </select>
+                </label>
+                <label for="readCheckbox" id="labelCheckbox">Read 
+                    <input type="checkbox" name="read" id="readCheckbox">
+                </label>
+            </div>
         </div>
         <div class="cardsContainer">
             <div class="cards">
-                <button>Read</button>
-                <button>Remove</button>
+                <h3 class="cardTitle">Title</h3>
+                <p class="cardAuthor">Author: </p>
+                <p class="cardYear">Year: </p>
+                <button class="readBtn">Read</button>
+                <button class="removeBtn">Remove</button>
             </div>
         </div>
     </div>
