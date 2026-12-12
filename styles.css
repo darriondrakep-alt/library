@@ -6,7 +6,13 @@
 
 html{
     font-family: 'Courier New', Courier, monospace;
-    background-color: #090A14;
+}
+
+body{
+    background-image: url(bg.jpg);
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
 }
 
 nav{
@@ -14,17 +20,17 @@ nav{
     gap: 15px;
     justify-content: space-between;
     align-items: center;
-    background-color: #fff;
-    height: 10vh;
-    box-shadow: 0px 2px 5px  rgb(64, 64, 64);
+    background-color: transparent;
+    min-height: 10vh;
+    box-shadow: 0px 2px 3px #FCEE0A;
     padding: 15px 30px;
 }
 
 nav > a{
     font-weight: 800;
-    font-size: 1.5rem;
+    font-size: 1.9rem;
     text-decoration: none;
-    color: black;
+    color: #FCEE0A;
 }
 
 nav div{
@@ -37,12 +43,21 @@ nav > div > #addBtn{
     padding: 5px;
     height: 30px;
     width: 80px;
-    background-color: #00F0FF;
-    color: white;
-    box-shadow: inset 1px 1px 2px white, 1px 1px 3px gray;
+    background-color: #FCEE0A;
+    border: none;
+    color: black;
     font-size: 1.03rem;
     font-weight: 600;
+    clip-path: polygon(
+        10% 0,
+        100% 0,
+        100% 75%,
+        90% 100%,
+        0 100%,
+        0 25%
+    );
     cursor: pointer;
+    transition: 0.3s ease;
 }
 
 nav > div > #addBtn:hover{
@@ -54,16 +69,19 @@ nav > div > #addBtn:active{
 }
 
 nav > div > #profile-icon{
-    background-color: white;
+    background-color: transparent;
+    border: none;
 }
 
 nav > div > #profile-icon > img{
+    border: 2px solid #FCEE0A;
     border-radius: 50%;
     cursor: pointer;
 }
 
 nav > div > #menu-icon{
-    background-color: white;
+    background-color: transparent;
+    border: none;
     cursor: pointer;
 }
 
@@ -73,15 +91,19 @@ nav > div > #menu-icon:hover{
 
 .mainContent{
     padding: 30px;
+    color: #FCEE0A;
 }
 
-.mainContent > * {
-    color: #E0E6ED;
-}
 
 .mainContent > .title{
     display: flex;
     gap: 30px;
+}
+
+hr{
+    border: none;
+    border-top: 2px solid #FCEE0A;
+    margin: 10px auto;
 }
 
 .filterContainer{
@@ -96,42 +118,64 @@ nav > div > #menu-icon:hover{
     gap: 5px;
 }
 
+.filterContainer > #labelSort > #sort{
+    background-color: transparent;
+    color: #FCEE0A;
+    border: 2px solid #FCEE0A;
+}
+
 .filterContainer > #labelCheckbox{
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
+.filterContainer > #labelCheckbox > #readCheckbox{
+    appearance: none;
+    -webkit-appearance: none;
+    border: 2px solid #FCEE0A;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    vertical-align: middle;
+}
+
+#readCheckbox:hover{
+    box-shadow: 0px 0px 8px #FCEE0A;
+}
+
+#readCheckbox:checked{
+    background-color: #FCEE0A;
+    box-shadow: 0 0 8px #FCEE0A;
+}
+
 .cardsContainer{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(100px, 400px));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 300px));
     gap: 10px;
     margin: 20px 0px;
 }
 
 .cards{
     display: grid;
-    border: 5px solid #FCEE09;
-    background-color: #161B33;
+    border: 4px solid #FCEE0A;
+    background-color: black;
+    background-position: center;
+    background-size: 100% auto;
     height: 400px;
     width: 300px;
     border-radius: 10px;
     padding: 15px;
-    grid-template: repeat(4, 1fr) / 1fr 1fr;
+    grid-template: 3fr 1fr 1fr 1fr / 1fr 1fr;
     gap: 10px;
     align-items: center;
 }
 
 .cards > button {
-    background-color: #FF007F;
     padding: 10px;
-    height: 40px;
-    width: 80px;
-    color: white;
-}
-
-.cards > button:hover{
-    transform: scale(1.05);
+    height: 50px;
+    width: 120px;
 }
 
 .cards > button:active{
@@ -144,29 +188,83 @@ nav > div > #menu-icon:hover{
 }
 
 .cards > .cardAuthor{
+    display: flex;
+    align-items: center;
+    gap: 10px;
     grid-area: 2/1/3/3;
 }
 
 .cards > .cardYear{
+    display: flex;
+    align-items: center;
+    gap: 10px;
     grid-area: 3/1/4/3;
 }
 
 .cards > .readBtn{
+    background-color: #FCEE0A;
+    border: none;
+    clip-path: polygon(
+        10% 0,
+        100% 0,
+        100% 75%,
+        90% 100%,
+        0 100%,
+        0 25%
+    );
+    transition: 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
     grid-area: 4/1/5/2;
 }
 
-.cards > .removeBtn{
-    grid-area: 4/2/5/3;
+.cards > .readBtn:hover{
+    background-color: transparent;
+    border: 2px solid #FCEE0A;
+    color: #FCEE0A;
 }
 
+.cards svg{
+    fill: currentColor;
+    stroke: currentColor;
+}
 
+.cards > .removeBtn{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background-color: transparent;
+    border: 2px solid #FF003C;
+    color: #FF003C;
+    clip-path: polygon(
+        10% 0,
+        100% 0,
+        100% 75%,
+        90% 100%,
+        0 100%,
+        0 25%
+    );
+    cursor: pointer;
+    transition: 0.3s ease;
+    grid-area: 4/2/5/3;
+
+}
+
+.cards > .removeBtn:hover{
+    color: black;
+    border: none;
+    background-color: #FF003C;
+    cursor: pointer;
+}
+
+.removeBtn svg{
+    fill: currentColor;
+    stroke: currentColor;
+}
 
 #modal{
     background-color: black;
 }
 
-button{
-    border-radius: 5px;
-    border: none;
-}
 
