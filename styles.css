@@ -9,7 +9,10 @@ html{
 }
 
 body{
-    background-image: url(bg.jpg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-image: url(new.jpg);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -23,7 +26,6 @@ nav{
     align-items: center;
     background-color: transparent;
     min-height: 10vh;
-    box-shadow: 0px 2px 3px #FCEE0A;
     padding: 15px 30px;
 }
 
@@ -91,6 +93,7 @@ nav > div > #menu-icon:hover{
 }
 
 .mainContent{
+    flex: 1;
     padding: 30px;
     color: #FCEE0A;
 }
@@ -161,7 +164,7 @@ hr{
 .cards{
     display: grid;
     border: 4px solid #FCEE0A;
-    background-color: black;
+    background-color: transparent;
     background-position: center;
     background-size: 100% auto;
     height: 400px;
@@ -217,6 +220,8 @@ hr{
     display: flex;
     align-items: center;
     gap: 5px;
+    font-weight: 700;
+    cursor: pointer;
     grid-area: 4/1/5/2;
 }
 
@@ -236,7 +241,7 @@ hr{
     align-items: center;
     gap: 5px;
     background-color: transparent;
-    border: 2px solid #FF003C;
+    border: 3px solid #FF003C;
     color: #FF003C;
     clip-path: polygon(
         10% 0,
@@ -248,9 +253,11 @@ hr{
     );
     cursor: pointer;
     transition: 0.3s ease;
+    font-weight: 700;
     grid-area: 4/2/5/3;
 
 }
+
 
 .cards > .removeBtn:hover{
     color: black;
@@ -265,7 +272,136 @@ hr{
 }
 
 #modal{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 360px;
+    width: 470px;
+    padding: 20px 30px;
     background-color: black;
+    opacity: 90%;
+    border: 5px solid #FCEE0A;
+    color: #FCEE0A;
 }
 
+#modal p{
+    font-size: 1.6rem;
+    font-weight: 800;
+}
 
+#modal[open] > div{
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#modal[open] > #modalDivTitle{
+    grid-area: 3/1/4/3;
+}
+
+#modal[open] > #modalDivAuthor{
+    grid-area: 4/1/5/3;
+}
+
+#modal[open] > #modalDivYear{
+    grid-area: 5/1/6/3;
+}
+
+#modal[open] > #modalDivRead{
+    grid-area: 6/1/7/3;
+}
+
+#modal[open]{
+    display: grid;
+    grid-template: 2fr repeat(6, 1fr) / repeat(2, 1fr);
+    row-gap:  20px;
+}
+
+#modal::backdrop{
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+#modal button{
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    height: 50px;
+    width: 100px;
+}
+
+#modal > #cancelBtn{
+    background-color: transparent;
+    border: 3px solid #FF003C;
+    color: #FF003C;
+    clip-path: polygon(
+        10% 0,
+        100% 0,
+        100% 75%,
+        90% 100%,
+        0 100%,
+        0 25%
+    );
+    transition: 0.3s ease;
+    grid-area: 7/1/8/2;
+}
+
+#modal[open] > #cancelBtn:hover{
+    background-color: #FF003C;
+    color: #000;
+}
+
+#modal > #submitBtn{
+    background-color: #FCEE0A;
+    border: none;
+    clip-path: polygon(
+        10% 0,
+        100% 0,
+        100% 75%,
+        90% 100%,
+        0 100%,
+        0 25%
+    );
+    transition: 0.3s ease;
+    grid-area: 7/2/8/3;
+}
+
+#modal[open] > #submitBtn:hover{
+    background-color: transparent;
+    border: 3px solid #FCEE0A;
+    color: #FCEE0A;
+}
+
+#modal[open] > #submitBtn:hover svg{
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+#modal[open] > div > input{
+    background-color: transparent;
+    color: #FCEE0A;
+    border: 1px solid gray;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+#modal[open] > input:invalid{
+    border: 1px  solid red;
+}
+
+footer{
+    border-top:1px solid #FCEE0A;
+    height: 50px;
+    background-color: transparent;
+    color: #FCEE0A;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.6rem;
+}
