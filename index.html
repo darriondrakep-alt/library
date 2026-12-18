@@ -22,8 +22,8 @@
                         <title>menu</title>
                         <path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
                     </svg>
-                </button>     
-            </div>  
+                </button>
+            </div>
         </nav>
     </header>
 
@@ -43,36 +43,39 @@
                 </label>
             </div>
         </div>
-        <div class="cardsContainer">
+        <div class="cardsContainer"></div>
+            <template id="cardTemplate">
             <div class="cards">
-                <h3 class="cardTitle">Title</h3>
-                <hr>
+                <p class="readBadge">Read</p>
+                <p class="cardTitle"></p>
                 <p class="cardAuthor"> 
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px">
                         <title>account</title>
                         <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
                     </svg> Author: </p>
+                    <p class="cardAuthorInput"></p>
                 <p class="cardYear">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="20px">
                         <title>calendar-check</title>
                         <path d="M19,19H5V8H19M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M16.53,11.06L15.47,10L10.59,14.88L8.47,12.76L7.41,13.82L10.59,17L16.53,11.06Z" />
                 </svg>Year: </p>
+                    <p class="cardYearInput"></p>
                 <button class="readBtn">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="30px">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="25px">
                         <title>book-check</title>
                         <path d="M16.75 22.16L14 19.16L15.16 18L16.75 19.59L20.34 16L21.5 17.41L16.75 22.16M6 22C4.89 22 4 21.1 4 20V4C4 2.89 4.89 2 6 2H7V9L9.5 7.5L12 9V2H18C19.1 2 20 2.89 20 4V13.34C19.37 13.12 18.7 13 18 13C14.69 13 12 15.69 12 19C12 20.09 12.29 21.12 12.8 22H6Z" /></svg>
                Read </button>
                 <button class="removeBtn">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="#FF003C" viewBox="0 0 24 24" height="30px">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#FF003C" viewBox="0 0 24 24" height="25px">
                         <title>trash-can</title>
                         <path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M9,8H11V17H9V8M13,8H15V17H13V8Z" /></svg>
                     Remove</button>
             </div>
-        </div>
-        
+        </template>
     </div>
 
     <dialog id="modal">
+        <form id="bookForm">
         <p>New Entry</p>
         <hr>
         <div id="modalDivTitle">
@@ -99,21 +102,23 @@
                 placeholder="Enter publication year" 
                 minlength="3" 
                 maxlength="4"
-                inputmode="numeric">
+                inputmode="numeric"
+                required>
         </div>
         <div id="modalDivRead">
         <label for="read">Mark as read</label>
         <input type="checkbox" name="read" id="modalRead">
         </div>
-        <button id="cancelBtn">Cancel</button>
-        <button id="submitBtn"> 
+        <button type="button" id="cancelBtn">Cancel</button>
+        <button type="submit" id="submitBtn"> 
             <svg xmlns="http://www.w3.org/2000/svg" 
             viewBox="0 0 24 24" height="30px">
             <title>plus-thick</title>
             <path d="M20 14H14V20H10V14H4V10H10V4H14V10H20V14Z" />
         </svg>Add to library</button>
+        </form>
     </dialog>
-    
+
     <footer>
         <p>© 2026 Darrion Drake Padillo</p>
     </footer>

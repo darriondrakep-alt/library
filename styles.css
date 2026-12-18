@@ -104,12 +104,6 @@ nav > div > #menu-icon:hover{
     gap: 30px;
 }
 
-hr{
-    border: none;
-    border-top: 2px solid #FCEE0A;
-    margin: 10px auto;
-}
-
 .filterContainer{
     display: flex;
     align-items: center;
@@ -164,50 +158,33 @@ hr{
 .cards{
     display: grid;
     border: 4px solid #FCEE0A;
-    background-color: transparent;
+    background-color: rgba(0, 0, 0, 0.7);
     background-position: center;
     background-size: 100% auto;
-    height: 400px;
-    width: 300px;
+    height: 300px;
+    width: 260px;
     border-radius: 10px;
     padding: 15px;
-    grid-template: 3fr 1fr 1fr 1fr / 1fr 1fr;
-    gap: 10px;
+    grid-template: 20px 2fr 1fr 1fr 1fr / 1fr 1fr;
+    gap: 8px;
     align-items: center;
+}
+
+.card > hr{
+    grid-area: 2/1/3/3;
+    width: 80%;
+
 }
 
 .cards > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 10px;
-    height: 50px;
-    width: 120px;
-}
-
-.cards > button:active{
-    transform: scale(0.95);
-}
-
-
-.cards > .cardTitle{
-    grid-area: 1/1/2/3;
-}
-
-.cards > .cardAuthor{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    grid-area: 2/1/3/3;
-}
-
-.cards > .cardYear{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    grid-area: 3/1/4/3;
-}
-
-.cards > .readBtn{
-    background-color: #FCEE0A;
-    border: none;
+    height: 40px;
+    width: 100px;
+    font-weight: 700;
+    cursor: pointer;
     clip-path: polygon(
         10% 0,
         100% 0,
@@ -217,12 +194,65 @@ hr{
         0 25%
     );
     transition: 0.3s ease;
+    gap: 5px;
+}
+
+.cards > button:active{
+    transform: scale(0.95);
+}
+
+.cards > .readBadge{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7rem;
+    background-color: #FF003C;
+    padding: 10px;
+    height: 15px;
+    color: #000;
+    width: 40px;
+    border-radius: 10px;
+    grid-area: 1/2/2/3;
+    justify-self: end;
+    box-shadow: 0 0 10px #FF003C;
+    font-weight: 600;
+    visibility: visible;
+}
+
+.cards > .cardTitle{
+    font-size: 1.7rem;
+    font-weight: 700;
+    grid-area: 2/1/3/3;
+}
+
+.cards > .cardAuthor{
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-weight: 700;
-    cursor: pointer;
+    gap: 10px;
+    grid-area: 3/1/4/2;
+}
+
+.cards > .cardAuthorInput{
+    font-size: 0.9rem;
+    grid-area: 3/2/4/3;
+}
+
+.cards > .cardYear{
+    display: flex;
+    align-items: center;
+    gap: 10px;
     grid-area: 4/1/5/2;
+}
+
+.cards > .cardYearInput{
+    grid-area: 4/2/5/3;
+}
+
+.cards > .readBtn{
+    background-color: #FCEE0A;
+    border: none;
+    align-self: center;
+    grid-area: 5/1/6/2;
 }
 
 .cards > .readBtn:hover{
@@ -237,27 +267,13 @@ hr{
 }
 
 .cards > .removeBtn{
-    display: flex;
-    align-items: center;
-    gap: 5px;
     background-color: transparent;
     border: 3px solid #FF003C;
     color: #FF003C;
-    clip-path: polygon(
-        10% 0,
-        100% 0,
-        100% 75%,
-        90% 100%,
-        0 100%,
-        0 25%
-    );
-    cursor: pointer;
-    transition: 0.3s ease;
-    font-weight: 700;
-    grid-area: 4/2/5/3;
+    align-self: center;
+    grid-area: 5/2/6/3;
 
 }
-
 
 .cards > .removeBtn:hover{
     color: black;
@@ -266,12 +282,7 @@ hr{
     cursor: pointer;
 }
 
-.removeBtn svg{
-    fill: currentColor;
-    stroke: currentColor;
-}
-
-#modal{
+#modal > form{
     position: fixed;
     top: 50%;
     left: 50%;
@@ -285,45 +296,74 @@ hr{
     color: #FCEE0A;
 }
 
-#modal p{
+#modal > form > p{
     font-size: 1.6rem;
     font-weight: 800;
 }
 
-#modal[open] > div{
+#modal[open] > form >div{
     display: flex;
     gap: 20px;
     justify-content: space-between;
     align-items: center;
 }
 
-#modal[open] > #modalDivTitle{
+#modal[open] > form > #modalDivTitle{
     grid-area: 3/1/4/3;
 }
 
-#modal[open] > #modalDivAuthor{
+#modal[open] > form > #modalDivAuthor{
     grid-area: 4/1/5/3;
 }
 
-#modal[open] > #modalDivYear{
+#modal[open] > form > #modalDivYear{
     grid-area: 5/1/6/3;
 }
 
-#modal[open] > #modalDivRead{
+#modal[open] > form >#modalDivRead{
     grid-area: 6/1/7/3;
 }
 
-#modal[open]{
+#modal[open] > form{
     display: grid;
     grid-template: 2fr repeat(6, 1fr) / repeat(2, 1fr);
     row-gap:  20px;
+}
+
+#modal[open] > form >hr{
+    grid-area: 2/1/3/3;
+    border: none;
+    background-color: #FCEE0A;
+    max-height: 2px;
+    box-shadow: 0 2px 5px  #FCEE0A;
+}
+
+#modal[open] > form > div > #modalRead{
+    appearance: none;
+    -webkit-appearance: none;
+    border: 2px solid #FCEE0A;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    vertical-align: middle;
+}
+
+
+#modalRead:hover{
+    box-shadow: 0px 0px 8px #FCEE0A;
+}
+
+#modalRead:checked{
+    background-color: #FCEE0A;
+    box-shadow: 0 0 8px #FCEE0A;
 }
 
 #modal::backdrop{
     background-color: rgba(0, 0, 0, 0.8);
 }
 
-#modal button{
+#modal > form > button{
     display: flex;
     justify-self: center;
     align-items: center;
@@ -335,7 +375,7 @@ hr{
     width: 100px;
 }
 
-#modal > #cancelBtn{
+#modal > form > #cancelBtn{
     background-color: transparent;
     border: 3px solid #FF003C;
     color: #FF003C;
@@ -351,12 +391,12 @@ hr{
     grid-area: 7/1/8/2;
 }
 
-#modal[open] > #cancelBtn:hover{
+#modal[open] > form > #cancelBtn:hover{
     background-color: #FF003C;
     color: #000;
 }
 
-#modal > #submitBtn{
+#modal > form > #submitBtn{
     background-color: #FCEE0A;
     border: none;
     clip-path: polygon(
@@ -371,18 +411,18 @@ hr{
     grid-area: 7/2/8/3;
 }
 
-#modal[open] > #submitBtn:hover{
+#modal[open] > form > #submitBtn:hover{
     background-color: transparent;
     border: 3px solid #FCEE0A;
     color: #FCEE0A;
 }
 
-#modal[open] > #submitBtn:hover svg{
+#modal[open] > form > #submitBtn:hover svg{
     fill: currentColor;
     stroke: currentColor;
 }
 
-#modal[open] > div > input{
+#modal[open] > form > div > input:not(#modalRead){
     background-color: transparent;
     color: #FCEE0A;
     border: 1px solid gray;
@@ -390,7 +430,7 @@ hr{
     padding: 5px;
 }
 
-#modal[open] > input:invalid{
+#modal[open] > form > input:invalid{
     border: 1px  solid red;
 }
 
