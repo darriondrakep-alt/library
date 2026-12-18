@@ -27,6 +27,8 @@ const modalAuthor = document.querySelector('#modalAuthor');
 const modalYear = document.querySelector('#modalYear');
 const modalRead = document.querySelector('#modalRead');
 
+const sort = document.querySelector('#sort');
+const readCheckbox = document.querySelector('#readCheckbox');
 
 addBtn.addEventListener('click', ()=>{
     modal.showModal();
@@ -37,16 +39,17 @@ cancelBtn.addEventListener('click', () => {
 })
 
 function render(){
-
+    const list = readCheckbox.checked ? myLibrary.filter((a) => a.read) : myLibrary;
     const fragment = document.createDocumentFragment();
 
-    myLibrary.forEach((book) => {
+    list.forEach((book) => {
         const template = document.querySelector('#cardTemplate');
         const copy = template.content.cloneNode(true);
         const readBtn = copy.querySelector('.readBtn');
         const removeBtn = copy.querySelector('.removeBtn');
         const card = document.createElement('div');
-        card.className = "cards"
+
+        card.className = "cards";
         card.dataset.id = book.id;
         copy.querySelector('.cardTitle').textContent = book.title;
         copy.querySelector('.cardAuthorInput').textContent = book.author;
@@ -61,15 +64,11 @@ function render(){
         fragment.appendChild(copy);
 
         readBtn.addEventListener('click', () => {
-
-        const readBadge = document.querySelector('.readBadge');
             if (book.read === true){
                 book.read = false;
-                readBadge.style.visibility = 'hidden';
                 render();
             } else {
-                book.read = true
-                readBadge.style.visibility = 'visible';
+                book.read = true;
                 render();
             }
         })
@@ -80,12 +79,41 @@ function render(){
             myLibrary.splice(index, 1);
             render();
         })
+
     })
+
     cardsContainer.replaceChildren(fragment);
+
 }
 
+sort.addEventListener('change', () => {
+            
+    if (sort.value === "title"){
+        myLibrary.sort((a, b) => {
+
+            return a.title.localeCompare(b.title);
+        });
+    } else if (sort.value === "author"){
+        myLibrary.sort((a, b) => {
+            return a.author.localeCompare(b.author);
+        })
+    } else if (sort.value === "year"){
+        myLibrary.sort((a, b) => {
+            return a.year - b.year
+        })
+    }
+        console.log(`${sort.value} selected`);
+        render();
+})
+
+readCheckbox.addEventListener('change', (list) => {
+    list;
+    render();
+})
+
+
 modalYear.addEventListener('input', () =>{
-        modalYear.value = modalYear.value.replace(/[^0-9]/g, '')        
+        modalYear.value = modalYear.value.replace(/[^0-9]/g, '')
     })
 
 form.addEventListener('submit', (event) =>{
@@ -106,8 +134,8 @@ form.addEventListener('submit', (event) =>{
         modalTitle.value = "";
         modalAuthor.value = "";
         modalYear.value ="";
+        modalRead.checked = false;
         modal.close();
     }
     console.log(myLibrary);
-    
-}) 
+})

@@ -116,10 +116,23 @@ nav > div > #menu-icon:hover{
     gap: 5px;
 }
 
-.filterContainer > #labelSort > #sort{
+.filterContainer > h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.filterContainer > h2 > #sort{
+    width: 20px;
     background-color: transparent;
     color: #FCEE0A;
+    border-radius: 4px;
     border: 2px solid #FCEE0A;
+}
+
+#sort option {
+    background-color: rgb(0, 0, 0);
 }
 
 .filterContainer > #labelCheckbox{
