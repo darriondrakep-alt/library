@@ -27,6 +27,7 @@ const modalAuthor = document.querySelector('#modalAuthor');
 const modalYear = document.querySelector('#modalYear');
 const modalRead = document.querySelector('#modalRead');
 
+
 addBtn.addEventListener('click', ()=>{
     modal.showModal();
 })
@@ -42,8 +43,8 @@ function render(){
     myLibrary.forEach((book) => {
         const template = document.querySelector('#cardTemplate');
         const copy = template.content.cloneNode(true);
-        
-        
+        const readBtn = copy.querySelector('.readBtn');
+        const removeBtn = copy.querySelector('.removeBtn');
         const card = document.createElement('div');
         card.className = "cards"
         card.dataset.id = book.id;
@@ -58,8 +59,28 @@ function render(){
         }
 
         fragment.appendChild(copy);
-    })
 
+        readBtn.addEventListener('click', () => {
+
+        const readBadge = document.querySelector('.readBadge');
+            if (book.read === true){
+                book.read = false;
+                readBadge.style.visibility = 'hidden';
+                render();
+            } else {
+                book.read = true
+                readBadge.style.visibility = 'visible';
+                render();
+            }
+        })
+
+        removeBtn.addEventListener('click', () => {
+
+            const index = myLibrary.findIndex((b) => b.id === card.dataset.id);
+            myLibrary.splice(index, 1);
+            render();
+        })
+    })
     cardsContainer.replaceChildren(fragment);
 }
 
